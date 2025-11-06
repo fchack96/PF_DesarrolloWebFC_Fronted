@@ -1,0 +1,230 @@
+/* =========================
+   🎨 Paleta moderna elegante
+========================= */
+:root {
+  --bg-materia: #f4f6fb;
+  --sidebar-bg-materia: #ffffff;
+  --active-bg-materia: #e0e7ff;
+  --text-materia: #1e293b;
+  --text-secondary: #64748b;
+
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+
+  --success-color: #22c55e;
+  --success-hover: #16a34a;
+
+  --danger-color: #ef4444;
+  --danger-hover: #dc2626;
+
+  --border-materia: 1px solid #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   📦 Contenedor principal
+========================= */
+.materia-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* =========================
+   🧭 Sidebar
+========================= */
+.materia-sidebar {
+  width: 260px;
+  background: var(--sidebar-bg-materia);
+  padding: 25px 20px;
+  border-right: var(--border-materia);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  animation: slideInLeft 0.6s ease;
+}
+
+.materia-sidebar h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-materia);
+}
+
+/* Botones de materias */
+.materia-btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-materia);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.materia-btn:hover {
+  background-color: var(--active-bg-materia);
+  transform: translateX(5px);
+}
+
+.materia-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================
+   🧩 Contenido principal
+========================= */
+.materia-main {
+  flex: 1;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+}
+
+.materia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 25px 30px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  animation: fadeUp 0.7s ease;
+}
+
+.materia-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-materia);
+  letter-spacing: -0.5px;
+}
+
+/* =========================
+   🔘 Botón Crear Test
+========================= */
+.materia-create-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--primary-color), #6366f1);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.materia-create-btn:hover {
+  background: linear-gradient(90deg, #5b5ce3, var(--primary-hover));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+}
+
+.materia-create-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-20deg);
+  transition: 0.6s;
+}
+
+.materia-create-btn:hover::after {
+  left: 120%;
+}
+
+/* =========================
+   📄 Texto sin selección
+========================= */
+.materia-no-tests {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  padding: 60px 0;
+  animation: fadeIn 0.8s ease;
+}
+
+/* =========================
+   📱 Responsive
+========================= */
+@media (max-width: 768px) {
+  .materia-container {
+    flex-direction: column;
+  }
+
+  .materia-sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 15px;
+    border-bottom: var(--border-materia);
+  }
+
+  .materia-main {
+    padding: 25px;
+  }
+
+  .materia-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+}
+
+/* =========================
+   ✨ Animaciones
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

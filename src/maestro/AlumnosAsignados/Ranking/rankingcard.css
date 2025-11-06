@@ -1,0 +1,42 @@
+/* Botones grandes de selección */
+.tipos-grid.two-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.btn-big {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+}
+
+.btn-big:hover {
+  background: #f8fafc;
+}
+
+.btn-big.primary {
+  border: 2px solid #6366f1; /* indigo-500 */
+  background: #eef2ff; /* indigo-50 */
+}
+
+.btn-sub {
+  font-weight: 500;
+  color: #475569;
+  font-size: 13px;
+}
+
+.btn-primary {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+}

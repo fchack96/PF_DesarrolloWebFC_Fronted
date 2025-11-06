@@ -1,0 +1,49 @@
+/* src/maestro/quizzes/dragAndDrop.css */
+.drag-and-drop-container {
+  display: flex;
+  gap: 20px;
+}
+
+.drag-items {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.draggable-box {
+  padding: 10px;
+  background-color: #ff8c00;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.draggable-box.dragging {
+  background-color: #ff5722;
+}
+
+.drop-zone {
+  width: 300px;
+  height: 200px;
+  background-color: #f4f4f4;
+  border: 1px dashed #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.drop-zone.over {
+  background-color: #e0e0e0;
+}
+
+.dropped-items {
+  margin-top: 20px;
+}
+
+.dropped-item {
+  padding: 8px;
+  background-color: #ccc;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
